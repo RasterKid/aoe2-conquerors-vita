@@ -82,24 +82,31 @@ names without caring about upper/lower case.
 
 ```
 ux0:data/AOE2/
-  AGE2_X1.EXE        The Conquerors executable (version 1.0c, unprotected;
-                     or AGE2_X1/AGE2_X1.EXE)
-  language.dll       base game strings/resources (loaded at startup)
-  language_x1.dll    Conquerors strings (CD: CONQUERORS\LANGUA_1.DLL)
-  DATA/              base DRS files (gamedata.drs, graphics.drs, interfac.drs,
-                     sounds.drs, terrain.drs, empires2.dat, list.cr,
-                     BLKEDGE.DAT, TILEEDGE.DAT, ...) with CONQUERORS\DATA\*
-                     merged over them:
-                       graphics.drs, interfac.drs, Terrain.drs, GAMEDATA.DRS
-                       gamedata_x1.drs, sounds_x1.drs, blendomatic.dat,
-                       list.crx, shadow.col, view_icm.dat
-                       EMPIRE_1.DAT renamed to empires2_x1.dat
-  Sound/             scenario/ and terrain/ (cabinet); stream/ (CD MP3s)
+  EMPIRES2.EXE       base Age of Kings executable (from GAME\EMPIRES2.CAB)
+  LANGUAGE.DLL       base game strings/resources (loaded at startup)
+  DATA/              base DRS files: gamedata.drs, graphics.drs, interfac.drs,
+                     sounds.drs, terrain.drs, EMPIRES2.DAT, BlkEdge.Dat,
+                     TileEdge.Dat, list.cr, Load/, ...
+  Sound/             base sound: CAMPAIGN/, STREAM/, scenario/, terrain/
+  AVI/               base movies: AGE2.AVI, ESLOGO.AVI, MSLOGO.AVI
+  SYSTEM/FONTS/      game fonts (from the CD)
+  AI/, Campaign/, History/, Learn/, SaveGame/, Scenario/, Taunt/
+  CONQUERORS/        The Conquerors expansion folder (copied from the CD)
+    AGE2_X1/         AGE2_X1.EXE (version 1.0c, unprotected; 2,695,213 B,
+                     not the 341 KB SafeDisc loader)
+    language_x1.DLL  Conquerors strings (CD: CONQUERORS\LANGUA_1.DLL)
+    DATA/            GAMEDATA.DRS, Terrain.drs, graphics.drs, interfac.drs,
+                     gamedata_x1.drs, sounds_x1.drs, blendomatic.dat,
+                     list.crx, shadow.col, view_icm.dat, and EMPIRE_1.DAT
+                     renamed to empires2_x1.dat
+    AVI/             AGE2_X1.AVI, ESLOGO.AVI, MSLOGO.AVI (stubbed by default)
+    SOUND/           CAMPAIGN/, STREAM/ (AZTECS.MP3, HUNS.MP3, KOREANS.MP3, ...),
+                     Terrain/, scenario/
+    CAMPAIGN/        XCAM1.CPX, XCAM2.CPX, ... and MEDIA/
+    Scenario/        scenario.inf and the expansion scenarios
+    Random/, History/, Taunt/, Support/
   music/             optional in-game music: music1.mp3, music2.mp3, ...
                      in CD track order (CD track 2 = music1)
-  AVI/               intro movies, from CONQUERORS\AVI\ (stubbed by default)
-  SYSTEM/FONTS/      game fonts (from the CD)
-  AI/, Campaign/, History/, Learn/, Random/, SaveGame/, Scenario/, Taunt/
   sound/             optional soundfont.sf2 (E-mu 8MBGSFX bank, not in repo)
   env.txt            your settings (optional)
   controls.txt       button map (created on first boot from the reference copy)
@@ -107,13 +114,16 @@ ux0:data/AOE2/
   save/              game saves
 ```
 
-Keep the base Age of Kings files. Copy them to `ux0:data/AOE2/` first (for
-example from `GAME\EMPIRES2.CAB`), then merge the Conquerors CD folder
-`CONQUERORS\*` over them as shown above. Put `AGE2_X1.EXE` (the unprotected
-2.6–3.7 MB game, not the 341 KB SafeDisc loader) and `LANGUA_1.DLL` as
-`language_x1.dll` beside it. Rename `CONQUERORS\DATA\EMPIRE_1.DAT` to
-`empires2_x1.dat`. See
-[`docs/project_summary.md`](docs/project_summary.md) for the full layout.
+Copy the base Age of Kings files to `ux0:data/AOE2/` first (for example from
+`GAME\EMPIRES2.CAB`). Then copy the Conquerors CD folder `CONQUERORS\` to
+`ux0:data/AOE2/CONQUERORS/` as shown above. Keep the base files: the port
+starts `CONQUERORS\AGE2_X1\AGE2_X1.EXE` by default, and it looks for missing
+files in `ux0:data/AOE2/CONQUERORS/` first, then in the base folder
+`ux0:data/AOE2/`. Rename `CONQUERORS\DATA\EMPIRE_1.DAT` to
+`empires2_x1.dat`. `AGE2_X1.EXE` can also sit at `ux0:data/AOE2/AGE2_X1.EXE`
+or `ux0:data/AOE2/AGE2_X1/AGE2_X1.EXE`; the runtime also falls back to the
+base `EMPIRES2.EXE`. See
+[`docs/project_summary.md`](docs/project_summary.md) for more details.
 
 ## Installation
 
