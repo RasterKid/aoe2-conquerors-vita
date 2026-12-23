@@ -1,8 +1,8 @@
 <div align="center">
 
-# Age of Empires II - The Age of Kings — PS Vita port
+# Age of Empires II - The Conquerors — PS Vita port
 
-**Age of Empires II - The Age of Kings, running natively on PlayStation Vita.**
+**Age of Empires II - The Conquerors, running natively on PlayStation Vita.**
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-PS%20Vita-8c52ff)
@@ -16,12 +16,12 @@
 
 ## What this is
 
-Port of **Age of Empires II - The Age of Kings** to the PlayStation Vita.
+Port of **Age of Empires II - The Conquerors** to the PlayStation Vita.
 
 - **Target:** 960×544 panel. The game draws at 640×480 or 800×600 and the
   port scales it to the screen (4:3 with side bands, or stretched with
   `D2_ASPECT=etire`).
-- **Strategy:** run the genuine Age of Kings `EMPIRES2.EXE` through a
+- **Strategy:** run the genuine Conquerors `AGE2_X1.EXE` through a
   Win32/x86 runtime — PE32 loader, import bridge, and an x86→ARMv7 dynarec
   derived from Box86 — and shim only the OS layer: **run the game, don't
   rewrite it**.
@@ -57,7 +57,7 @@ Port of **Age of Empires II - The Age of Kings** to the PlayStation Vita.
   read, so playing them would need converting them to another format.
   `D2_AVI_PLAY=1` turns the real player back on for converted files.
 - Saves in `ux0:data/AOE2/save/`. 
-- Pre-game **RasterKid cracktro** with built-in arpeggio music. X or START
+- Pre-game **RasterKid cracktro** with built-in Christmas music. X or START
   ends it at once; the last page ends by itself.
 - Physical controls with a remappable `controls.txt` (seeded on first boot).
 - Settings and diagnostics via `ux0:data/AOE2/env.txt`.
@@ -66,7 +66,7 @@ Port of **Age of Empires II - The Age of Kings** to the PlayStation Vita.
 
 - A PS Vita on custom firmware (HENkaku / enso) with **VitaShell** to install
   the VPK.
-- A legitimately owned copy of Age of Empires II - The Age of Kings. **No game file
+- A legitimately owned copy of Age of Empires II - The Conquerors. **No game file
   is in this repository or in the VPK.**
 - Optional: the [kubridge](https://github.com/bythos14/kubridge) kernel plugin
   (`ur0:tai/kubridge.skprx`, v0.2 or later), which lets the JIT pool grow
@@ -82,18 +82,24 @@ names without caring about upper/lower case.
 
 ```
 ux0:data/AOE2/
-  EMPIRES2.EXE       Age of Kings executable (version 2.0, 1999)
-  language.dll       game strings/resources (loaded at startup)
-  EMPIRES2.DAT       from GAME\DATA\EMPIRES2.DAT
-  DATA/              gamedata.drs, graphics.drs, interfac.drs, sounds.drs,
-                     terrain.drs, empires2.dat, list.cr, BLKEDGE.DAT,
-                     TILEEDGE.DAT and the other .dat files
+  AGE2_X1.EXE        The Conquerors executable (version 1.0c, unprotected;
+                     or AGE2_X1/AGE2_X1.EXE)
+  language.dll       base game strings/resources (loaded at startup)
+  language_x1.dll    Conquerors strings (CD: CONQUERORS\LANGUA_1.DLL)
+  DATA/              base DRS files (gamedata.drs, graphics.drs, interfac.drs,
+                     sounds.drs, terrain.drs, empires2.dat, list.cr,
+                     BLKEDGE.DAT, TILEEDGE.DAT, ...) with CONQUERORS\DATA\*
+                     merged over them:
+                       graphics.drs, interfac.drs, Terrain.drs, GAMEDATA.DRS
+                       gamedata_x1.drs, sounds_x1.drs, blendomatic.dat,
+                       list.crx, shadow.col, view_icm.dat
+                       EMPIRE_1.DAT renamed to empires2_x1.dat
   Sound/             scenario/ and terrain/ (cabinet); stream/ (CD MP3s)
   music/             optional in-game music: music1.mp3, music2.mp3, ...
                      in CD track order (CD track 2 = music1)
-  AVI/               AGE2.AVI, ESLOGO.AVI, MSLOGO.AVI (stubbed by default)
+  AVI/               intro movies, from CONQUERORS\AVI\ (stubbed by default)
   SYSTEM/FONTS/      game fonts (from the CD)
-  AI/, Campaign/, History/, Learn/, SaveGame/, Scenario/, Taunt/
+  AI/, Campaign/, History/, Learn/, Random/, SaveGame/, Scenario/, Taunt/
   sound/             optional soundfont.sf2 (E-mu 8MBGSFX bank, not in repo)
   env.txt            your settings (optional)
   controls.txt       button map (created on first boot from the reference copy)
@@ -101,10 +107,12 @@ ux0:data/AOE2/
   save/              game saves
 ```
 
-The game data sits in the cabinet `GAME\EMPIRES2.CAB` on the CD. Extract it
-(for example with `expand -F:* EMPIRES2.CAB <folder>`) and copy `EMPIRES2.EXE`,
-`LANGUAGE.DLL`, `GAME\DATA\EMPIRES2.DAT`, `GAME\AVI\*`, `GAME\SOUND\*` and
-`SYSTEM\FONTS\*` beside it as shown above. See
+Keep the base Age of Kings files. Copy them to `ux0:data/AOE2/` first (for
+example from `GAME\EMPIRES2.CAB`), then merge the Conquerors CD folder
+`CONQUERORS\*` over them as shown above. Put `AGE2_X1.EXE` (the unprotected
+2.6–3.7 MB game, not the 341 KB SafeDisc loader) and `LANGUA_1.DLL` as
+`language_x1.dll` beside it. Rename `CONQUERORS\DATA\EMPIRE_1.DAT` to
+`empires2_x1.dat`. See
 [`docs/project_summary.md`](docs/project_summary.md) for the full layout.
 
 ## Installation
@@ -149,8 +157,9 @@ sens=24           # pointer speed
 ## The cracktro
 
 A short full-screen intro by RasterKid plays before the game boots. It shows
-the URL [`RasterKid.substack.com`](https://rasterkid.substack.com/) and plays an 8-bar
-arpeggio loop.
+the game name **Age of Empires 2: The Conquerors** and the URL
+[`RasterKid.substack.com`](https://rasterkid.substack.com/), and plays an 8-bar
+"Jingle Bells" loop with sleigh bells.
 
 - **X or START** ends the intro at once.
 - The last page ends by itself.
@@ -168,7 +177,7 @@ Comments go on their own line. The commented file shipped in this repo
 | `D2_CRACKTRO=0` | Skip the cracktro. Default `1`. |
 | `D2_CRACKTRO_MUSIC=0` | Mute the cracktro music. Default `1`. |
 | `D2_AVI_PLAY=1` | Play the AVI intros instead of stubbing them out. Use only with AVI files converted to a format the port can read. Default `0`. |
-| `D2_RUNEXE=off` | Turn off the default `EMPIRES2.EXE` override. |
+| `D2_RUNEXE=off` | Turn off the default `AGE2_X1.EXE` override. |
 | `D2_MODE640=1` | Offer only 640×480 to the game, so panel and text look bigger. Default `0` (640×480 and 800×600). |
 | `D2_ASPECT=etire` | Stretch the picture to the whole 960×544 panel. Remove the line for 4:3 with side bands. |
 | `D2_PRESENTPACED=1` | Wait for the start of a display frame, then flip. Less flicker, lower rate. |
@@ -234,7 +243,7 @@ tree holds the Age of Empires–specific runtime (`tools/rt_boot.cpp`,
 
 | | |
 |---|---|
-| [`docs/project_summary.md`](docs/project_summary.md) | Data layout, The Age of Kings changes, verification status |
+| [`docs/project_summary.md`](docs/project_summary.md) | Data layout, The Conquerors changes, verification status |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Repo layout and the boundary with `third_party/winx86` |
 | [`ROADMAP.md`](ROADMAP.md) | What works and what is open |
 | [`controls.reference.txt`](controls.reference.txt) | Every `controls.txt` key, with comments |
@@ -259,10 +268,10 @@ FFmpeg's decoder and keeps LGPL-2.1-or-later.
 ## Legal
 
 This port bundles no Microsoft file and no Age of Empires asset. It runs the genuine game executable from your own copy. Age of Empires II and Age of
-Empires II: The Age of Kings are trademarks of Microsoft Corporation. This
+Empires II: The Conquerors are trademarks of Microsoft Corporation. This
 project is not affiliated with, endorsed by, or sponsored by Microsoft.
 
-Reference game binaries (`EMPIRES2.EXE`, `language.dll`,
+Reference game binaries (`AGE2_X1.EXE`, `language.dll`, `language_x1.dll`,
 DRS/AVI/MIDI data) and saves never enter this repository. `.gitignore`
 filters the known extensions (`*.exe`, `*.dll`, `*.bin`, `*.log`, `build-*/`),
 but treat that as a first net and check what you commit.
