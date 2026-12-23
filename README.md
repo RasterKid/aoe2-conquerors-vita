@@ -265,7 +265,8 @@ tree holds the Age of Empires–specific runtime (`tools/rt_boot.cpp`,
 
 ## Support
 
-You can support me by buying me a coffee on [Ko-fi](https://ko-fi.com/rasterkid).
+To support my porting work, you can buy me a coffee:
+[https://ko-fi.com/rasterkid](https://ko-fi.com/rasterkid).
 
 ## License
 
